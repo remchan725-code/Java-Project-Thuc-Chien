@@ -19,10 +19,10 @@ public class Main {
 
     public static void main(String[] args) {
         Product mouse = new Product("Chuot khong day", 10);
-        Product keyboard = new Product("Aula F75 PRO", 10);
+        Product keyboard = new Product("Aula F75 PRO", 1);
         Map<Product, Integer> cart = new LinkedHashMap<>();
-        cart.put(keyboard, 5);
-        cart.put(mouse, 5);
+        cart.put(keyboard, 3);
+        cart.put(mouse, 2);
 
         Order order = placeOrder(cart);
         cart.clear();
@@ -33,6 +33,7 @@ public class Main {
         System.out.println("Sau khi huy: " + mouse.getStock() + ", " + keyboard.getStock());
 
         try {
+            placeOrder(cart);
             order.cancel();
         } catch (IllegalStateException e) {
             System.out.println(e.getMessage());
