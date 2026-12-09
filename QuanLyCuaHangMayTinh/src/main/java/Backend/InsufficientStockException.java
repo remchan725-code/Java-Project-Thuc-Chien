@@ -1,4 +1,4 @@
-package Project1;
+package Backend;
 
 public class InsufficientStockException extends RuntimeException {
     public InsufficientStockException(String message) {

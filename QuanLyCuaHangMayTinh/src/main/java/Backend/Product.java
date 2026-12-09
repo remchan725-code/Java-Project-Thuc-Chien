@@ -1,4 +1,4 @@
-package Project1;
+package Backend;
 
 public class Product {
     private final String name;

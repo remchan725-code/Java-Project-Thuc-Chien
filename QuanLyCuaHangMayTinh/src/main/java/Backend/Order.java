@@ -1,4 +1,4 @@
-package Project1;
+package Backend;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -14,11 +14,13 @@ public class Order {
         return cancelled;
     }
     public void cancel(){
-        if(cancelled == false){
-            for (var item : items.entrySet()){
-                item.getKey().increaseStock(item.getValue());
-                cancelled = true;
-            }
+        if(cancelled){
+            throw new IllegalStateException("Don hang da duoc huy!");
         }
+        for (var item : items.entrySet()){
+            item.getKey().increaseStock(item.getValue());
+            cancelled = true;
+        }
+        cancelled = true;
     }
 }
