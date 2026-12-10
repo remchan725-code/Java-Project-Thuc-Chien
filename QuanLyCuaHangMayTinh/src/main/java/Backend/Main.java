@@ -23,19 +23,14 @@ public class Main {
         Map<Product, Integer> cart = new LinkedHashMap<>();
         cart.put(keyboard, 3);
         cart.put(mouse, 2);
-
-        Order order = placeOrder(cart);
+        
+        OrderService orderService = new OrderService();
+        orderService.placeOrder(cart);
         cart.clear();
 
-        System.out.println("Sau khi mua: " + mouse.getStock() + ", " + keyboard.getStock());
-
-        order.cancel();
-        System.out.println("Sau khi huy: " + mouse.getStock() + ", " + keyboard.getStock());
-
         try {
-            placeOrder(cart);
-            order.cancel();
-        } catch (IllegalStateException e) {
+            System.out.println("Dat hang thanh cong");
+        } catch (IllegalStateException | IllegalArgumentException e) {
             System.out.println(e.getMessage());
         }
 

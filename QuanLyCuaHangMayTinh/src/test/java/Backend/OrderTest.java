@@ -15,7 +15,7 @@ class OrderTest {
         // 1. Chuẩn bị kho và giỏ hàng
         Product mouse = new Product("Chuot", 10);
         Product keyboard = new Product("Aula F75 PRO", 1);
-
+        OrderService orderService = new OrderService();
         Map<Product, Integer> cart = new LinkedHashMap<>();
         cart.put(mouse, 2);
         cart.put(keyboard, 3);
@@ -23,7 +23,7 @@ class OrderTest {
         // 2. Đặt hàng và kiểm tra lỗi
         assertThrows(
             InsufficientStockException.class,
-            () -> Main.placeOrder(cart)
+            () -> orderService.placeOrder(cart)
         );
         
         // 3. Kiểm tra số tồn sau lần đặt hàng thất bại
