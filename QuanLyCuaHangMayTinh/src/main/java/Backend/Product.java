@@ -21,17 +21,14 @@ public class Product {
     }
 
     public void decreaseStock(int quantity) {
-        if (quantity < 0) {
-            throw new IllegalArgumentException("So luong lay ra phai lon hon 0");
-        }
-        if (quantity > stock) {
-            throw new IllegalArgumentException("So luong trong kho khong du, " + name + " chi con " + stock);
-        }
+        validateStock(quantity);
         stock -= quantity;
     }
 
     public void increaseStock(int quantity) {
-        validateStock(quantity);
+        if(quantity <= 0){
+            throw new IllegalArgumentException("So luong nhap phai lon hon 0!");
+        }
         stock += quantity;
     }
 

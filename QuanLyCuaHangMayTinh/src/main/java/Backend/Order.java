@@ -24,7 +24,7 @@ public class Order {
         }
         for (var item : items.entrySet()){
             item.getKey().increaseStock(item.getValue());
-            cancelled = true;
         }
+        cancelled = true;
     }
 }

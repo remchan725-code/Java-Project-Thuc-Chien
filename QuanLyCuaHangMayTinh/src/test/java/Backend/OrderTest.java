@@ -22,27 +22,48 @@ class OrderTest {
 
         // 2. Đặt hàng và kiểm tra lỗi
         assertThrows(
-            InsufficientStockException.class,
-            () -> orderService.placeOrder(cart)
-        );
-        
+                InsufficientStockException.class,
+                () -> orderService.placeOrder(cart));
+
         // 3. Kiểm tra số tồn sau lần đặt hàng thất bại
         assertEquals(10, mouse.getStock());
         assertEquals(1, keyboard.getStock());
     }
+
     @Test
     void huyDonHaiLanChiHoanKhoMotLan() {
-    Product mouse = new Product("Chuot", 10);
-    Map<Product, Integer> cart = new LinkedHashMap<>();
-    cart.put(mouse, 2);
+        Product mouse = new Product("Chuot", 10);
+        Map<Product, Integer> cart = new LinkedHashMap<>();
+        cart.put(mouse, 2);
 
-    Order order = Main.placeOrder(cart);
-    assertEquals(8, mouse.getStock());
+        OrderService orderService = new OrderService();
+        Order order = orderService.placeOrder(cart);
 
-    order.cancel();
-    assertEquals(10, mouse.getStock());
+        String orderID = order.getId();
 
-    assertThrows(IllegalStateException.class, () -> order.cancel());
-    assertEquals(10, mouse.getStock());
-}
+        orderService.cancelOrder(orderID);
+        assertEquals(10, mouse.getStock());
+
+        assertThrows(IllegalStateException.class, () -> orderService.cancelOrder(orderID));
+
+        assertEquals(10, mouse.getStock());
+
+    }
+
+    @Test
+    void huyDonSauKhiMuaHetHangThiHoanDuTonKho() {
+        Product mouse = new Product("Chuot", 10);
+        OrderService orderService = new OrderService();
+
+        Map<Product, Integer> cart = new LinkedHashMap<>();
+        cart.put(mouse, 10);
+
+        Order order = orderService.placeOrder(cart);
+        assertEquals(0, mouse.getStock());
+
+        orderService.cancelOrder(order.getId());
+
+        assertEquals(10, mouse.getStock());
+        assertEquals(true, order.isCancelled());
+    }
 }
