@@ -13,12 +13,12 @@ public class OrderService {
             throw new IllegalArgumentException("Gio hang trong!");
         }
         for (var item : cart.entrySet()) {
-            item.getKey().validateStock(item.getValue());
+            item.getKey().validateStock(item.getValue());//kiem tra kho
         }
-        String id = String.format("DH%03d", nextOrderNumber++);
-        Order order = new Order(id, cart);
+        String id = String.format("DH%03d", nextOrderNumber++);//tao id 
+        Order order = new Order(id, cart);//tao don hang
         for (var item : cart.entrySet()) {
-            item.getKey().decreaseStock(item.getValue());
+            item.getKey().decreaseStock(item.getValue());//tru kho
         }
         orders.put(id, order);
         return order;
@@ -37,10 +37,10 @@ public class OrderService {
         return order;
     }
     public void cancelOrder(String id){
-        Order order = findByID(id);
+        Order order = findByID(id);//tim don hang de huy
         order.cancel();
     }
     public List<Order> findAll(){
-        return new ArrayList<>(orders.values());
+        return new ArrayList<>(orders.values());//tra ve ban sao danh sach don hang
     }
 }

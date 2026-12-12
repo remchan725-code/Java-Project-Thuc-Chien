@@ -5,21 +5,9 @@ import java.util.Scanner;
 import java.util.LinkedHashMap;
 
 public class Main {
-    public static OrderService placeOrder(Map<Product, Integer> cart) {
-        if (cart.isEmpty()) {
-            throw new IllegalArgumentException("Gio hang trong!");
-        }
-        for (var item : cart.entrySet()) {
-            item.getKey().validateStock(item.getValue());
-        }
-        for (var item : cart.entrySet()) {
-            item.getKey().decreaseStock(item.getValue());
-        }
-        return new OrderService();
-    }
 
     public static void printOrders(OrderService orderService) {
-        var orders = orderService.findAll();
+        var orders = orderService.findAll();//lay danh sach don hang
 
         if (orders.isEmpty()) {
             System.out.println("Chua co don hang");
@@ -39,12 +27,13 @@ public class Main {
 
     public static void main(String[] args) {
         Product mouse = new Product("Chuot", 10);
-        OrderService orderService = new OrderService();
+        Product keyboard = new Product("Ban phim", 5);
 
+        OrderService orderService = new OrderService();
         try (Scanner scanner = new Scanner(System.in)) {
             while (true) {
                 System.out.println("\n=== QUAN LY DON HANG ===");
-                System.out.println("1. Dat mua chuot");
+                System.out.println("1. Dat hang");
                 System.out.println("2. Xem danh sach don");
                 System.out.println("3. Huy don hang");
                 System.out.println("4. Xem ton kho");
@@ -60,16 +49,31 @@ public class Main {
                 try {
                     switch (choice) {
                         case "1" -> {
-                            System.out.print("Nhap so luong mua: ");
+                            System.out.print("Nhap so luong mua chuot: ");
                             if (!scanner.hasNextLine()) {
                                 return;
                             }
-
-                            int quantity = Integer.parseInt(
+                            int mouseQuantity = Integer.parseInt(
                                     scanner.nextLine().trim());
 
+                            System.out.print("Nhap so luong ban phim: ");
+                            if (!scanner.hasNextLine())
+                                return;
+                            int keyboardQuantity = Integer.parseInt(
+                                    scanner.nextLine().trim());  
+
+                            if (mouseQuantity < 0 || keyboardQuantity < 0) {
+                                throw new IllegalArgumentException(
+                                        "So luong khong hop le");
+                            }
                             Map<Product, Integer> cart = new LinkedHashMap<>();
-                            cart.put(mouse, quantity);
+                            
+                            if (mouseQuantity > 0) {
+                                cart.put(mouse, mouseQuantity);
+                            }
+                            if (keyboardQuantity > 0) {
+                                cart.put(keyboard, keyboardQuantity);
+                            }
 
                             Order order = orderService.placeOrder(cart);
                             System.out.println("Da tao don: " + order.getId());
@@ -90,6 +94,9 @@ public class Main {
 
                         case "4" ->
                             System.out.println("Ton chuot: " + mouse.getStock());
+                        
+                        case "5" ->
+                            System.out.println("Ton ban phim: " + keyboard.getStock());
 
                         case "0" -> {
                             System.out.println("Da thoat chuong trinh");

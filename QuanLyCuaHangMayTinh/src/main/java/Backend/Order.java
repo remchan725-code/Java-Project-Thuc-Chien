@@ -4,8 +4,8 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 public class Order {
-    private final Map<Product, Integer> items;
-    private boolean cancelled;
+    private final Map<Product, Integer> items;//luu cac mon hang da dc them vao gio
+    private boolean cancelled;//bien trang thai don hang da dc huy hay chua
     private final String id;
 
     public Order(String id , Map<Product, Integer> cart) {
